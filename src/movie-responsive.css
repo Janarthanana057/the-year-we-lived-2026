@@ -80,3 +80,116 @@
  .movie-topbar>span{font-size:8px;letter-spacing:1px}.mode-chip{gap:3px;padding:7px 5px}
  .movie-controls>span{letter-spacing:.5px}.movie-control-buttons button{padding:8px 6px}
 }
+
+/* Mobile overflow and safe-width fixes */
+.movie-app,
+.movie-app * {
+  box-sizing: border-box;
+}
+.movie-screen {
+  width: 100%;
+  max-width: 100%;
+}
+.movie-story {
+  width: min(680px, calc(100% - 28px));
+  max-width: calc(100% - 28px);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.movie-story h2,
+.movie-story p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.movie-topbar,
+.movie-controls {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .movie-topbar {
+    gap: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    letter-spacing: 1px;
+  }
+  .movie-topbar > span {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .topbar-actions {
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+  .mode-chip {
+    padding: 7px 6px;
+    font-size: 7px;
+    white-space: nowrap;
+  }
+  .movie-close {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+  }
+  .movie-story {
+    left: 12px;
+    right: 12px;
+    bottom: 82px;
+    width: auto;
+    max-width: none;
+    transform: none;
+    padding: 13px 12px;
+    max-height: 30vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .movie-story h2 {
+    font-size: clamp(16px, 4.8vw, 22px);
+    line-height: 1.2;
+  }
+  .movie-story p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .movie-character-left { left: 3%; }
+  .movie-character-right { right: 3%; }
+  .character-dialogue {
+    max-width: min(40vw, 170px);
+    overflow-wrap: anywhere;
+  }
+  .movie-controls {
+    gap: 6px;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .movie-controls > span {
+    min-width: 0;
+    flex: 1 1 auto;
+    font-size: 6px;
+    letter-spacing: .5px;
+    white-space: nowrap;
+  }
+  .movie-control-buttons {
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+  .movie-control-buttons button {
+    min-width: 0;
+    padding: 9px 7px;
+    white-space: nowrap;
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 380px) {
+  .movie-topbar > span { font-size: 7px; }
+  .mode-chip { padding: 6px 4px; font-size: 6px; }
+  .movie-story { left: 9px; right: 9px; bottom: 78px; }
+  .movie-controls > span { font-size: 5.5px; }
+  .movie-control-buttons button { padding: 8px 5px; }
+}
